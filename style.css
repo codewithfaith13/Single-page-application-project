@@ -1,45 +1,82 @@
-
 body {
     font-family: Arial, sans-serif;
     margin: 0;
-    padding: 0;
-    background-color: #b5b1ac;
-
+    background: #b5b1ac;
 }
 
-header {
-    background-color: #f0f0f0;
-    padding: 1rem;
-    text-align: center;
-}
 .header {
-    background-color: #f0f0f0;
-    padding: 1rem;
+    background: #f0f0f0;
     text-align: center;
+    padding: 20px;
 }
+
 .header h1 {
     margin: 0;
-    font-size: 2rem;
 }
+
 .header p {
-    margin: 0.5rem 0 0;
-    font-size: 1rem;
     color: #666;
 }
 
 .searchform {
-    display: flex;
-    justify-content: center;
-    margin-bottom: 1rem;
-    margin-top: 1rem;
-    margin-left: 1rem;
-    padding: 0.5rem;
+    text-align: center;
+    margin: 20px;
 }
+
+.searchform input {
+    padding: 8px;
+    width: 250px;
+}
+
+.searchform button {
+    padding: 8px 15px;
+    cursor: pointer;
+}
+
+#error {
+    display: block;
+    color: red;
+    margin-top: 8px;
+}
+
+#results,
+#favorites-section {
+    width: 70%;
+    max-width: 700px;
+    margin: 20px auto;
+    padding: 20px;
+    background: white;
+    border-radius: 10px;
+}
+
+#word {
+    text-align: center;
+}
+
+#meanings h3 {
+    margin-bottom: 5px;
+}
+
+#meanings p {
+    margin-top: 0;
+}
+
+#audio-btn,
+#favorite-btn {
+    margin: 10px 5px;
+    padding: 8px 15px;
+    cursor: pointer;
+}
+
+#favorites-list {
+    padding-left: 20px;
+}
+
 #dark_light {
     position: fixed;
     top: 10px;
     right: 10px;
-    padding: 15px 15px;
-    font-size: 16px;
-    background-color: pink;
+    padding: 10px 15px;
+    background: pink;
+    cursor: pointer;
 }
