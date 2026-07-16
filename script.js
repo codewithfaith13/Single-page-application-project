@@ -1,114 +1,112 @@
-document.addEventListener("DOMContentLoaded", function() {
-
-    // Select the main elements we'll need
-    let form = document.querySelector(".searchform");
-    let searchInput = document.getElementById("search");
-    let searchBtn = document.getElementById("search-btn");
-    let errorArea = document.getElementById("error");
-    let resultsSection = document.getElementById("results");
-    let favoritesSection = document.getElementById("favorites-section");
-    let themeBtn = document.getElementById("dark_light");
-
-    // Load and show any favorites already saved
-    loadFavorites();
-
-});
-
-
-
 let form = document.querySelector(".searchform");
+let search = document.getElementById("search");
+let error = document.getElementById("error");
+let meanings = document.getElementById("meanings");
+let wordTitle = document.getElementById("word");
+let searchBtn = document.getElementById("search-btn");
+let audioBtn = document.getElementById("audio-btn");
+let favoriteBtn = document.getElementById("favorite-btn");
+let favoritesList = document.getElementById("favorites-list");
+let darkBtn = document.getElementById("dark_light");
 
-form.addEventListener("submit", function(event) {
-    event.preventDefault();
+displayFavorites();
 
-    let word = document.getElementById("search").value;
-    word = word.trim();
+form.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    let word = search.value.trim();
 
     if (word == "") {
-        document.getElementById("error").textContent = "Please enter a word.";
+        error.textContent = "Please enter a word.";
         return;
     }
 
-    document.getElementById("error").textContent = "";
-    document.getElementById("meanings").textContent = "";
+    error.textContent = "";
+    meanings.innerHTML = "";
+    searchBtn.disabled = true;
+    searchBtn.textContent = "Searching...";
 
-    document.getElementById("search-btn").disabled = true;
-    document.getElementById("search-btn").textContent = "Searching...";
-
-    fetchWord(word);
+    fetch("https://api.dictionaryapi.dev/api/v2/entries/en/" + encodeURIComponent(word))
+        .then(function (res) {
+            if (!res.ok) throw new Error();
+            return res.json();
+        })
+        .then(function (data) {
+            showWord(data[0]);
+        })
+        .catch(function () {
+            error.textContent = "Word not found.";
+        })
+        .finally(function () {
+            searchBtn.disabled = false;
+            searchBtn.textContent = "Search";
+        });
 });
 
+function showWord(entry) {
+    wordTitle.hidden = false;
+    wordTitle.textContent = entry.word;
+    meanings.innerHTML = "";
 
-function fetchWord(word) {
-    let encodedWord = encodeURIComponent(word);
-    let url = "https://api.dictionaryapi.dev/api/v2/entries/en/" + encodedWord;
+    entry.meanings.forEach(function (meaning) {
+        let h3 = document.createElement("h3");
+        h3.textContent = meaning.partOfSpeech;
+        meanings.appendChild(h3);
 
-    fetch(url)
-        .then(function(response) {
-            if (response.status === 404) {
-                document.getElementById("error").textContent = "Word not found. Please try another word.";
-                return null;
-            }
-            if (!response.ok) {
-                document.getElementById("error").textContent = "Something went wrong. Please try again.";
-                return null;
-            }
-            return response.json();
-        })
-        .then(function(data) {
-            if (data) {
-                displayWord(data);
-            }
-        })
-        .catch(function(error) {
-            document.getElementById("error").textContent = "Network error. Please check your connection.";
-        })
-        .finally(function() {
-            document.getElementById("search-btn").disabled = false;
-            document.getElementById("search-btn").textContent = "Search";
+        meaning.definitions.forEach(function (item) {
+            let p = document.createElement("p");
+            p.textContent = item.definition;
+            meanings.appendChild(p);
         });
+    });
+
+    let audio = "";
+    entry.phonetics.forEach(function (item) {
+        if (item.audio && audio == "") audio = item.audio;
+    });
+
+    audioBtn.hidden = audio == "";
+    audioBtn.onclick = function () {
+        new Audio(audio).play();
+    };
+
+    favoriteBtn.hidden = false;
+    favoriteBtn.onclick = function () {
+        saveFavorite(entry.word, entry.phonetic);
+        displayFavorites();
+    };
 }
 
-
-function displayWord(data) {
-    let entry = data[0];
-
-    document.getElementById("word").textContent = entry.word;
-    document.getElementById("word").hidden = false;
-
-    let meaningsDiv = document.getElementById("meanings");
-    meaningsDiv.innerHTML = "";
-
-    for (let i = 0; i < entry.meanings.length; i++) {
-        let meaning = entry.meanings[i];
-
-        let heading = document.createElement("h3");
-        heading.textContent = meaning.partOfSpeech;
-        meaningsDiv.appendChild(heading);
-
-        for (let j = 0; j < meaning.definitions.length; j++) {
-            let def = meaning.definitions[j];
-
-            let para = document.createElement("p");
-            para.textContent = def.definition;
-            meaningsDiv.appendChild(para);
-        }
-    }
+function getFavorites() {
+    return JSON.parse(localStorage.getItem("favorites")) || [];
 }
 
+function saveFavorite(word, phonetic) {
+    let favorites = getFavorites();
+    favorites.push({ word, phonetic });
+    localStorage.setItem("favorites", JSON.stringify(favorites));
+}
 
+function displayFavorites() {
+    favoritesList.innerHTML = "";
 
-let isDark = false;
+    getFavorites().forEach(function (item) {
+        let li = document.createElement("li");
+        li.textContent = item.word;
+        favoritesList.appendChild(li);
+    });
+}
 
-dark_light.addEventListener("click", function() {
-    if (isDark == false) {
-        document.body.style.backgroundColor = "black";
-        document.body.style.color = "white";
-        isDark = true;
-    } else {
+let dark = false;
+
+darkBtn.addEventListener("click", function () {
+    if (dark) {
         document.body.style.backgroundColor = "white";
         document.body.style.color = "black";
-        isDark = false;
+    } else {
+        document.body.style.backgroundColor = "black";
+        document.body.style.color = "white";
     }
-});
 
+    dark = !dark;
+});

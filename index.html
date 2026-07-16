@@ -7,43 +7,57 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    
-    <header class="header">
+
+<header class="header">
     <h1>DICTIONARY MADE FUN</h1>
-    <button type="button" id="dark_light" aria-label="Switch to dark theme">Dark Mode</button>
-    
+
+    <button type="button" id="dark_light" aria-label="Switch to dark theme">
+        Dark Mode
+    </button>
 
     <p>Search for words and find their definitions</p>
-    <p>it is a single page dictionary app</p>
+    <p>It is a single page dictionary app.</p>
 </header>
 
-    <form class="searchform">
-        <label for="search">search for a word</label>
-        <br>
-        <input type="text" id="search" placeholder="Enter a word" autocomplete="off">
-        <button type="submit" id="search-btn">Search</button>
-        <small id="error"></small>
-    </form>
-    
-   <section id="results">
+<form class="searchform">
+    <label for="search">Search for a word</label>
+    <br>
 
-    <h2 id="word" hidden ></h2>
+    <input
+        type="text"
+        id="search"
+        name="search"
+        placeholder="Enter a word"
+        autocomplete="off"
+    >
+
+    <button type="submit" id="search-btn">Search</button>
+
+    <small id="error"></small>
+</form>
+
+<section id="results">
+    <h2 id="word" hidden></h2>
     <p id="pronunciation" hidden></p>
-    <button id="audio-btn" hidden>Play</button>
+
+    <button id="audio-btn" type="button" hidden>
+        Play
+    </button>
+
     <div id="meanings"></div>
+
     <p id="source" hidden></p>
-    <button id="favorite-btn" hidden>Favorite</button>
+
+    <button id="favorite-btn" type="button" hidden>
+        Favorite
+    </button>
 </section>
 
- <section id="favorites-section">
+<section id="favorites-section">
     <h2>Favorites</h2>
     <p id="no-favorites">No favorite words saved yet.</p>
     <ul id="favorites-list"></ul>
 </section>
-
-<button id="audio-btn" type="button" aria-label="Play pronunciation audio" hidden>Play</button>
-<button id="favorite-btn" type="button" hidden>Favorite</button>
-
 
 <script src="script.js" defer></script>
 
