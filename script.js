@@ -74,6 +74,7 @@ function showWord(entry) {
     });
 
 //set audio empty and store if found in the variable
+
     let audio = "";
     //go through diff audios //does it have audio contion,,//is audio "empty"if yes hasnt found
     entry.phonetics.forEach(function (item) {

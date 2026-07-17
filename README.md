@@ -34,3 +34,6 @@ Wordly/
 ├── script.js
 └── README.md
 ```
+## author
+
+-Faith Cherotich
